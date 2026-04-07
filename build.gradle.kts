@@ -3,7 +3,7 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
-    kotlin("multiplatform") version "2.1.0"
+    kotlin("multiplatform") version "2.3.20"
 }
 
 group = "es.jcasben"
@@ -33,10 +33,11 @@ tasks.register<Exec>("runWasm") {
 
     executable = "wasmtime"
 
-    val wasmFile = layout.buildDirectory.file("compileSync/wasmWasi/main/productionExecutable/kotlin/kotlin-wasm-wasi-wasm-wasi.wasm")
+    val wasmFile = layout.buildDirectory.file("compileSync/wasmWasi/main/productionExecutable/kotlin/kotlin-wasm-wasi.wasm")
     args(
         "-W", "gc=y",
         "-W", "exceptions=y",
+        "-W", "function-references=y",
         wasmFile.get().asFile.absolutePath
     )
 
