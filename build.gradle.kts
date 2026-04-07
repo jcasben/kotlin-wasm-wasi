@@ -18,12 +18,6 @@ kotlin {
         binaries.executable()
         nodejs()
     }
-
-    sourceSets {
-        val wasmWasiMain by getting {
-            dependencies {}
-        }
-    }
 }
 
 tasks.register<Exec>("runWasm") {
