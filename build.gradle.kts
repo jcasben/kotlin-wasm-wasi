@@ -25,3 +25,20 @@ kotlin {
         }
     }
 }
+
+tasks.register<Exec>("runWasm") {
+    group = "application"
+    description = "Compiles and runs the Wasm/WASI application using Node.js"
+    dependsOn("assemble")
+
+    executable = "wasmtime"
+
+    val wasmFile = layout.buildDirectory.file("compileSync/wasmWasi/main/productionExecutable/kotlin/kotlin-wasm-wasi-wasm-wasi.wasm")
+    args(
+        "-W", "gc=y",
+        "-W", "exceptions=y",
+        wasmFile.get().asFile.absolutePath
+    )
+
+    standardInput = System.`in`
+}
