@@ -40,7 +40,7 @@ fun wasiReadln(): String? {
 }
 
 fun main() {
-    println("WASM WASI binary executed. Write something or use Ctrl + C to end the program")
+    println("WASM WASI binary executed. Write something and use (Ctrl + C)/(Ctrl + D)/(Intro with no content) to end the program")
 
     while (true) {
         // If nothing was read, end the loop
